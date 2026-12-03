@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINETIC ONE — Premium Running Shoe</title>
+<meta name="description" content="KINETIC ONE. One shoe, built for the run. Concept demo of a premium single-product page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/shoe-volt.webp">
+<style>
+  :root{
+    --bg:#050505;
+    --ink:#f2f0eb;
+    --muted:#8f8c85;
+    --line:rgba(242,240,235,.14);
+    --accent:#ccff00;
+    --accent-ink:#0a0a0a;
+    --glass:rgba(20,20,20,.62);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .hero::before{ /* one studio light, top centre */
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(58% 42% at 50% 0%, rgba(255,255,255,.09), rgba(255,255,255,0) 70%);
+    pointer-events:none;
+  }
+  .topbar{
+    position:relative;z-index:3;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,4vw,56px);
+  }
+  .logo{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .top-links{display:flex;align-items:center;gap:26px}
+  .top-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .top-links a:hover{color:var(--ink)}
+  .bag-btn{
+    background:none;border:1px solid var(--line);color:var(--ink);
+    padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.06em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .bag-btn:hover{border-color:var(--ink)}
+  .bag-count{
+    background:var(--accent);color:var(--accent-ink);
+    min-width:20px;height:20px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;
+  }
+
+  .stage{
+    position:relative;z-index:2;
+    flex:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:0 clamp(16px,4vw,56px);
+  }
+  .wordmark{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(64px,17.5vw,270px);
+    line-height:.86;
+    letter-spacing:.01em;
+    text-transform:uppercase;
+    text-align:center;
+    white-space:nowrap;
+    color:var(--ink);
+    user-select:none;
+  }
+  .wordmark .one{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .shoe-wrap{
+    position:relative;
+    width:min(76vw,860px);
+    margin-top:calc(clamp(64px,17.5vw,270px) * -0.34);
+    z-index:2;
+  }
+  .shoe{
+    width:100%;height:auto;display:block;
+    animation:float 6s ease-in-out infinite;
+    transition:opacity .35s ease;
+    will-change:transform;
+  }
+  .shoe.fading{opacity:0}
+  .shoe-shadow{
+    width:52%;height:22px;margin:-6px auto 0;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.85), rgba(0,0,0,0) 70%);
+    border-radius:50%;
+    animation:breathe 6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes breathe{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.88);opacity:.6}}
+  @media (prefers-reduced-motion:reduce){
+    .shoe,.shoe-shadow{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  .corner{
+    position:absolute;z-index:3;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);line-height:1.5;
+  }
+  .corner b{display:block;color:var(--ink);font-size:15px;letter-spacing:.02em;font-weight:700}
+  .corner.tl{top:96px;left:clamp(20px,4vw,56px)}
+  .corner.tr{top:96px;right:clamp(20px,4vw,56px);text-align:right}
+  .corner.bl{bottom:132px;left:clamp(20px,4vw,56px)}
+  .corner.br{bottom:132px;right:clamp(20px,4vw,56px);text-align:right}
+
+  .tagline{
+    position:relative;z-index:2;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;letter-spacing:.04em;
+    margin-top:26px;
+    padding:0 20px;
+  }
+  .tagline b{color:var(--ink);font-weight:600}
+
+  /* ---------- glass bar ---------- */
+  .glassbar{
+    position:relative;z-index:4;
+    margin:26px clamp(16px,3vw,48px) 22px;
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:18px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    padding:16px 20px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  }
+  .colorways{display:flex;align-items:center;gap:12px}
+  .swatch{
+    width:30px;height:30px;border-radius:50%;
+    border:2px solid transparent;
+    outline:2px solid transparent;outline-offset:3px;
+    padding:0;
+  }
+  .swatch[aria-pressed="true"]{outline-color:var(--ink)}
+  .swatch.volt{background:#ccff00}
+  .swatch.crimson{background:#ff2e3e}
+  .swatch.glacier{background:#8fd3ff}
+  .cw-name{font-size:13px;font-weight:600;letter-spacing:.05em}
+  .cw-name small{display:block;color:var(--muted);font-weight:500;letter-spacing:.02em}
+
+  .sizes{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sizes-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .size{
+    min-width:40px;height:38px;padding:0 10px;
+    background:transparent;border:1px solid var(--line);border-radius:9px;
+    color:var(--ink);font-size:13px;font-weight:600;
+  }
+  .size:hover{border-color:var(--ink)}
+  .size[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .sizes.error .size{border-color:#ff5c5c}
+  .size-msg{font-size:12px;color:#ff8a8a;min-height:0;display:none}
+  .size-msg.show{display:block}
+
+  .buy{margin-left:auto;display:flex;align-items:center;gap:18px}
+  .price{font-size:22px;font-weight:700;letter-spacing:.01em}
+  .price small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .add-btn{
+    background:var(--accent);color:var(--accent-ink);
+    border:none;border-radius:999px;
+    padding:14px 28px;font-size:14px;font-weight:700;letter-spacing:.04em;
+    transition:transform .15s ease,opacity .15s ease;
+  }
+  .add-btn:hover{transform:translateY(-1px)}
+  .add-btn:disabled{opacity:.65;cursor:default;transform:none}
+  .add-btn.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .status{font-size:13px;color:var(--accent);min-height:18px}
+  .status:empty{display:none}
+
+  /* ---------- specs ---------- */
+  .specs{
+    max-width:1060px;margin:0 auto;
+    padding:clamp(60px,9vw,110px) clamp(20px,4vw,56px);
+  }
+  .specs h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(34px,5.5vw,64px);
+    line-height:1;text-transform:uppercase;letter-spacing:.01em;
+    margin-bottom:14px;
+  }
+  .specs .lede{color:var(--muted);font-size:16px;line-height:1.6;max-width:560px;margin-bottom:48px}
+  .spec-row{
+    display:grid;grid-template-columns:200px 1fr auto;gap:20px;align-items:baseline;
+    padding:26px 0;border-top:1px solid var(--line);
+  }
+  .spec-row:last-of-type{border-bottom:1px solid var(--line)}
+  .spec-row h3{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .spec-row p{color:var(--muted);font-size:15px;line-height:1.6;max-width:520px}
+  .spec-row .val{font-family:'Anton',sans-serif;font-size:22px;color:var(--ink);white-space:nowrap}
+  .spec-row .val small{font-family:'Archivo',sans-serif;font-size:12px;color:var(--muted);font-weight:500;display:block;text-align:right}
+
+  footer{
+    padding:34px clamp(20px,4vw,56px) 44px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    color:var(--muted);font-size:12px;letter-spacing:.04em;
+    border-top:1px solid var(--line);
+  }
+  footer a{color:var(--ink);text-decoration:none}
+
+  /* ---------- bag panel ---------- */
+  .scrim{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:40;
+  }
+  .scrim.open{opacity:1;pointer-events:auto}
+  .bag-panel{
+    position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);
+    background:#0d0d0d;border-left:1px solid var(--line);
+    z-index:41;transform:translateX(102%);transition:transform .3s ease;
+    display:flex;flex-direction:column;
+    padding:26px 24px;
+  }
+  .bag-panel.open{transform:translateX(0)}
+  .bag-panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .bag-panel h2{font-family:'Anton',sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+  .close-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;font-size:16px}
+  .bag-items{flex:1;overflow-y:auto}
+  .bag-empty{color:var(--muted);font-size:14px;line-height:1.6}
+  .bag-item{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+  .bag-item img{width:84px;height:56px;object-fit:cover;border-radius:8px;background:#000}
+  .bag-item .info{flex:1}
+  .bag-item .info b{font-size:14px;display:block}
+  .bag-item .info span{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+  .qty{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:14px}
+  .qty .remove{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:0;width:auto;height:auto}
+  .bag-item .line-total{font-weight:700;font-size:14px;white-space:nowrap}
+  .bag-foot{border-top:1px solid var(--line);padding-top:18px}
+  .subtotal{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px}
+  .checkout-btn{
+    width:100%;background:var(--accent);color:var(--accent-ink);
+    border:none;border-radius:999px;padding:15px;font-size:14px;font-weight:700;
+  }
+  .checkout-btn:disabled{opacity:.65}
+  .demo-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px;text-align:center}
+
+  @media (max-width:760px){
+    .corner{display:none}
+    .corner-row{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;
+      width:100%;max-width:420px;margin:22px auto 0;
+    }
+    .corner-row .corner{position:static;text-align:left}
+    .glassbar{gap:14px}
+    .buy{margin-left:0;width:100%;justify-content:space-between}
+    .spec-row{grid-template-columns:1fr;gap:6px}
+    .spec-row .val small{text-align:left}
+    .top-links a{display:none}
+  }
+  @media (min-width:761px){.corner-row{display:none}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="topbar">
+    <a class="logo" href="#top">Kinetic<span>.</span></a>
+    <nav class="top-links" aria-label="Top">
+      <a href="#specs">Specs</a>
+      <button class="bag-btn" id="openBag" type="button">Bag <span class="bag-count" id="bagCount">0</span></button>
+    </nav>
+  </div>
+
+  <div class="stage">
+    <h1 class="wordmark" aria-label="Kinetic One">Kinetic <span class="one">One</span></h1>
+    <div class="shoe-wrap">
+      <img class="shoe" id="shoeImg" src="assets/shoe-volt.webp" alt="KINETIC ONE running shoe in Volt Strike, floating against a black background" width="1600" height="1067">
+      <div class="shoe-shadow" aria-hidden="true"></div>
+    </div>
+
+    <div class="corner-row" aria-hidden="false">
+      <div class="corner"><b>218 g</b>Weight · US 9</div>
+      <div class="corner"><b>8 mm</b>Heel-to-toe drop</div>
+      <div class="corner"><b>87%</b>Energy return</div>
+      <div class="corner"><b>Carbon</b>Full-length plate</div>
+    </div>
+
+    <p class="tagline"><b>One shoe.</b> Built for the run, nothing else on it.</p>
+  </div>
+
+  <div class="corner tl">Weight<b>218 g</b></div>
+  <div class="corner tr">Drop<b>8 mm</b></div>
+  <div class="corner bl">Energy return<b>87%</b></div>
+  <div class="corner br">Plate<b>Full-length carbon</b></div>
+
+  <div class="glassbar" role="group" aria-label="Buy KINETIC ONE">
+    <div class="colorways" role="group" aria-label="Colorway">
+      <button class="swatch volt" type="button" data-cw="volt" aria-pressed="true" aria-label="Volt Strike"></button>
+      <button class="swatch crimson" type="button" data-cw="crimson" aria-pressed="false" aria-label="Crimson Rush"></button>
+      <button class="swatch glacier" type="button" data-cw="glacier" aria-pressed="false" aria-label="Glacier"></button>
+      <span class="cw-name" id="cwName">Volt Strike<small>Black / Volt</small></span>
+    </div>
+
+    <div>
+      <div class="sizes" id="sizes" role="group" aria-label="Size, US men's">
+        <span class="sizes-label">Size</span>
+        <button class="size" type="button" data-size="7" aria-pressed="false">7</button>
+        <button class="size" type="button" data-size="8" aria-pressed="false">8</button>
+        <button class="size" type="button" data-size="9" aria-pressed="false">9</button>
+        <button class="size" type="button" data-size="10" aria-pressed="false">10</button>
+        <button class="size" type="button" data-size="11" aria-pressed="false">11</button>
+        <button class="size" type="button" data-size="12" aria-pressed="false">12</button>
+        <button class="size" type="button" data-size="13" aria-pressed="false">13</button>
+      </div>
+      <span class="size-msg" id="sizeMsg">Pick a size first.</span>
+    </div>
+
+    <div class="buy">
+      <span class="price">$185<small>Free shipping</small></span>
+      <button class="add-btn" id="addBtn" type="button">Add to bag</button>
+    </div>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="specs" id="specs">
+  <h2>Built for the run.</h2>
+  <p class="lede">Three parts, each doing one job. No decoration, no extra layers — the shoe is the whole page, and the page is the whole shoe.</p>
+
+  <div class="spec-row">
+    <h3>Midsole</h3>
+    <p>Nitrogen-infused foam, 40&nbsp;mm under the heel. Soft on landing, firm at toe-off — the same foam from heel to forefoot, so the ride never changes mid-stride.</p>
+    <span class="val">40 mm<small>heel stack</small></span>
+  </div>
+  <div class="spec-row">
+    <h3>Plate</h3>
+    <p>A full-length carbon plate runs the whole shoe. It holds its shape when you load it and snaps back when you push off. That is where the 87% energy return comes from.</p>
+    <span class="val">87%<small>energy return</small></span>
+  </div>
+  <div class="spec-row">
+    <h3>Upper</h3>
+    <p>One piece of engineered mesh, no overlays, no seams over the toes. It holds the foot in place on corners and disappears everywhere else.</p>
+    <span class="val">218 g<small>weight · US 9</small></span>
+  </div>
+</section>
+
+<footer>
+  <span>KINETIC ONE — concept demo. Fictional product, images are renders.</span>
+  <span>Built as a premium single-product demo · <a href="#top">Back to top</a></span>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="bag-panel" id="bagPanel" aria-label="Shopping bag" aria-hidden="true">
+  <header>
+    <h2>Your bag</h2>
+    <button class="close-btn" id="closeBag" type="button" aria-label="Close bag">✕</button>
+  </header>
+  <div class="bag-items" id="bagItems">
+    <p class="bag-empty">Your bag is empty. Pick a colorway and a size, then add the shoe.</p>
+  </div>
+  <div class="bag-foot" id="bagFoot" hidden>
+    <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" type="button">Checkout</button>
+    <p class="demo-note" id="checkoutNote" hidden>This is a demo — no payment is taken and no order is placed.</p>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+  var PRICE = 185;
+
+  var COLORWAYS = {
+    volt:    { name: "Volt Strike",  sub: "Black / Volt",    img: "assets/shoe-volt.webp",    accent: "#ccff00", alt: "KINETIC ONE running shoe in Volt Strike, floating against a black background" },
+    crimson: { name: "Crimson Rush", sub: "Black / Crimson", img: "assets/shoe-crimson.webp", accent: "#ff2e3e", alt: "KINETIC ONE running shoe in Crimson Rush, floating against a black background" },
+    glacier: { name: "Glacier",      sub: "White / Ice Blue",img: "assets/shoe-glacier.webp", accent: "#8fd3ff", alt: "KINETIC ONE running shoe in Glacier, floating against a black background" }
+  };
+
+  var currentCw = "volt";
+  var selectedSize = null;
+  var bag = []; /* {cw, size, qty} */
+
+  var root = document.documentElement;
+  var shoeImg = document.getElementById("shoeImg");
+  var cwName = document.getElementById("cwName");
+  var statusEl = document.getElementById("status");
+  var addBtn = document.getElementById("addBtn");
+  var sizesEl = document.getElementById("sizes");
+  var sizeMsg = document.getElementById("sizeMsg");
+  var bagCount = document.getElementById("bagCount");
+  var bagPanel = document.getElementById("bagPanel");
+  var scrim = document.getElementById("scrim");
+  var bagItems = document.getElementById("bagItems");
+  var bagFoot = document.getElementById("bagFoot");
+  var subtotalEl = document.getElementById("subtotal");
+  var checkoutBtn = document.getElementById("checkoutBtn");
+  var checkoutNote = document.getElementById("checkoutNote");
+
+  function setStatus(text){ statusEl.textContent = text || ""; }
+
+  /* ---------- colorways ---------- */
+  document.querySelectorAll(".swatch").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var cw = COLORWAYS[btn.dataset.cw];
+      if(!cw || btn.dataset.cw === currentCw) return;
+      currentCw = btn.dataset.cw;
+      document.querySelectorAll(".swatch").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      root.style.setProperty("--accent", cw.accent);
+      cwName.innerHTML = cw.name + "<small>" + cw.sub + "</small>";
+      shoeImg.classList.add("fading");
+      setTimeout(function(){
+        shoeImg.src = cw.img;
+        shoeImg.alt = cw.alt;
+        shoeImg.onload = function(){ shoeImg.classList.remove("fading"); };
+        setTimeout(function(){ shoeImg.classList.remove("fading"); }, 450);
+      }, 200);
+      setStatus("");
+    });
+  });
+
+  /* ---------- sizes ---------- */
+  sizesEl.querySelectorAll(".size").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectedSize = btn.dataset.size;
+      sizesEl.querySelectorAll(".size").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      sizesEl.classList.remove("error");
+      sizeMsg.classList.remove("show");
+      setStatus("");
+    });
+  });
+
+  /* ---------- add to bag ---------- */
+  addBtn.addEventListener("click", function(){
+    if(!selectedSize){
+      sizesEl.classList.add("error");
+      sizeMsg.classList.add("show");
+      addBtn.classList.remove("shake");
+      void addBtn.offsetWidth;
+      addBtn.classList.add("shake");
+      setStatus("Pick a size first.");
+      return;
+    }
+    addBtn.disabled = true;
+    addBtn.textContent = "Adding…";
+    setTimeout(function(){
+      var found = null;
+      bag.forEach(function(item){ if(item.cw === currentCw && item.size === selectedSize) found = item; });
+      if(found){ found.qty += 1; } else { bag.push({ cw: currentCw, size: selectedSize, qty: 1 }); }
+      renderBag();
+      addBtn.disabled = false;
+      addBtn.textContent = "Added ✓";
+      setStatus("Added — Kinetic One · " + COLORWAYS[currentCw].name + " · US " + selectedSize + ".");
+      setTimeout(function(){ addBtn.textContent = "Add to bag"; }, 1800);
+    }, 450);
+  });
+
+  /* ---------- bag ---------- */
+  function totalQty(){ return bag.reduce(function(n, i){ return n + i.qty; }, 0); }
+  function totalPrice(){ return bag.reduce(function(n, i){ return n + i.qty * PRICE; }, 0); }
+
+  function renderBag(){
+    bagCount.textContent = totalQty();
+    if(bag.length === 0){
+      bagItems.innerHTML = '<p class="bag-empty">Your bag is empty. Pick a colorway and a size, then add the shoe.</p>';
+      bagFoot.hidden = true;
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = "Checkout";
+      checkoutNote.hidden = true;
+      return;
+    }
+    bagFoot.hidden = false;
+    subtotalEl.textContent = "$" + totalPrice();
+    bagItems.innerHTML = "";
+    bag.forEach(function(item, idx){
+      var cw = COLORWAYS[item.cw];
+      var row = document.createElement("div");
+      row.className = "bag-item";
+      row.innerHTML =
+        '<img src="' + cw.img + '" alt="">' +
+        '<div class="info"><b>Kinetic One — ' + cw.name + '</b>' +
+        '<span>US ' + item.size + ' · $' + PRICE + '</span>' +
+        '<div class="qty">' +
+          '<button type="button" data-act="dec" aria-label="Decrease quantity">−</button>' +
+          '<span>' + item.qty + '</span>' +
+          '<button type="button" data-act="inc" aria-label="Increase quantity">+</button>' +
+          '<button type="button" class="remove" data-act="remove">Remove</button>' +
+        '</div></div>' +
+        '<span class="line-total">$' + (item.qty * PRICE) + '</span>';
+      row.querySelector('[data-act="dec"]').addEventListener("click", function(){
+        item.qty -= 1;
+        if(item.qty <= 0) bag.splice(idx, 1);
+        renderBag();
+      });
+      row.querySelector('[data-act="inc"]').addEventListener("click", function(){ item.qty += 1; renderBag(); });
+      row.querySelector('[data-act="remove"]').addEventListener("click", function(){ bag.splice(idx, 1); renderBag(); });
+      bagItems.appendChild(row);
+    });
+  }
+
+  function openBag(){
+    bagPanel.classList.add("open");
+    scrim.classList.add("open");
+    bagPanel.setAttribute("aria-hidden", "false");
+  }
+  function closeBag(){
+    bagPanel.classList.remove("open");
+    scrim.classList.remove("open");
+    bagPanel.setAttribute("aria-hidden", "true");
+  }
+  document.getElementById("openBag").addEventListener("click", openBag);
+  document.getElementById("closeBag").addEventListener("click", closeBag);
+  scrim.addEventListener("click", closeBag);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeBag(); });
+
+  checkoutBtn.addEventListener("click", function(){
+    if(bag.length === 0) return;
+    checkoutBtn.disabled = true;
+    checkoutBtn.textContent = "Demo checkout";
+    checkoutNote.hidden = false;
+  });
+
+  renderBag();
+})();
+</script>
+</body>
+</html>
