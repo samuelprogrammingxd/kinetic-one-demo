@@ -18,6 +18,7 @@
     --accent:#ccff00;
     --accent-ink:#0a0a0a;
     --glass:rgba(20,20,20,.62);
+    --wm:clamp(64px,17.5vw,270px);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -78,7 +79,7 @@
   }
   .wordmark{
     font-family:'Anton',sans-serif;
-    font-size:clamp(64px,17.5vw,270px);
+    font-size:var(--wm);
     line-height:.86;
     letter-spacing:.01em;
     text-transform:uppercase;
@@ -91,7 +92,7 @@
   .shoe-wrap{
     position:relative;
     width:min(76vw,860px);
-    margin-top:calc(clamp(64px,17.5vw,270px) * -0.34);
+    margin-top:calc(var(--wm) * -0.34);
     z-index:2;
   }
   .shoe{
@@ -257,13 +258,18 @@
   .checkout-btn:disabled{opacity:.65}
   .demo-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px;text-align:center}
 
+  @media (max-width:1200px){
+    :root{--wm:15vw}
+  }
   @media (max-width:760px){
+    :root{--wm:12vw}
     .corner{display:none}
     .corner-row{
       display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;
       width:100%;max-width:420px;margin:22px auto 0;
     }
-    .corner-row .corner{position:static;text-align:left}
+    .corner-row .corner{display:block;position:static;text-align:left}
+    .shoe-wrap{margin-top:12px}
     .glassbar{gap:14px}
     .buy{margin-left:0;width:100%;justify-content:space-between}
     .spec-row{grid-template-columns:1fr;gap:6px}
